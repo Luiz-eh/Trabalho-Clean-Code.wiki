@@ -5,20 +5,27 @@ Gustavo Luiz da Silva
 
 Nomes Significativos
 
-Tudo em nossos códigos tem um nome por isso é bom que demos bons nomes 
+Tudo em nossos códigos tem um nome, por isso escolha bem e não saia dando nomes vem sentido
 
-- Use nomes que revelem seu propósito 
-Devemos dar nomes as variáveis funções e classes que sejam explicativos e revelem o que faz e para que serve sem precisar de comentários 
-Variáveis como: count, n1 ou até d, devem ser evitadas, pois não dão a mínima ideia do que fazem ou de onde usa-las
+Use nomes que revelem seu propósito 
+
+Os nomes dados as variáveis, funções e classes devem ser explicativos, de forma que ao ler o código já saibamos para que serve, evitando comentários para explicar o código.
+Variáveis como: essas devem ser evitadas, pois não dão a mínima ideia do que fazem ou de onde usa-las
+
 Int count;
 Int n1;
+Int d;
+Int m1;
 
 Podem ser citados como exemplo de bons nomes como:
 Int tempoDecorridoEmDias;
-String nomeDoCliente;
-Ao ler já se percebe o propósito da variável e para que seve
+String nomeCopletoDoCliente;
+Int diasDesdeCriacao;
+
+Ao ler já é perceptível o propósito da variável
 
 Por exemplo tente ler e dizer para que serve esse código:
+Você diria que é um pedaço de código de um jogo campo minado?
 public List<int[]> getThem(){
 		List<int[]> list1 = new ArrayList<int[]>();
 		for (int[] x : theList)
@@ -27,9 +34,10 @@ public List<int[]> getThem(){
 		return list1;
 }
 
-Difícil de dizer não é?
+Acho que não?
 
-Mas se reformularmos esse código 
+
+Mas se reformularmos esse código e mudarmos os nomes
 
 public List<Casa> getMarcarCasas (){
 		List<Casa> marcarCasas = new arrayList<Casa>();
@@ -39,9 +47,18 @@ public List<Casa> getMarcarCasas (){
 	}}}
 Já é muito mais fácil de interpreta-lo.
 
-É importante evitar usar palavras muito parecidas como ( parametroCidadeOrigen ) e ( parametroCidadeAtual ), pois hoje os ambientes de desenvolvimento contam com a facilidade da alto completar palavras, e se os nomes forem muito parecidos pode geral confusão no código.
-É importante usar nomes pronunciáveis pois a programação é uma atividade social, por exemplo quando você estiver discutindo som um colega de trabelho sobre um código e falar a variável genymdhms(generetion, date, year, month, day, hour, minute e second) todos vão parecer idiotas enquanto discutem, e isso é evitado simplesmente com um nome melhor como generationTimestamp.
-Usar nomes passíveis de busca por exemplo se tiver uma variável com o nome de ‘e’ seria mais difícil o entendimento do que se fosse um nome longo, por exemplo comparando os dos códigos a baixo 
+É importante evitar usar palavras muito parecidas como por exemplo esses módulos:
+
+ (controlador para manuseio eficiente de Strings) 
+ (controlador para armazenamento eficiente de Strings)
+
+Pois hoje os ambientes de desenvolvimento contam com a facilidade da alto completar palavras, e se os nomes forem muito parecidos pode geral confusão no código.
+
+É importante usar nomes pronunciáveis pois a programação é uma atividade social, por exemplo quando você estiver discutindo som um colega de trabelho sobre um código e falam da variável
+genymdhms (generetion, date, year, month, day, hour, minute e second) 
+Todos vão parecer idiotas enquanto discutem, e isso é evitado simplesmente com um nome melhor como generationTimestamp
+
+Usar nomes passíveis de busca por exemplo se tiver uma variável com o nome de “e” se perderia muito facilmente em meio ao código, seria mais difícil o entendimento se fosse um nome longo que se sobressai entre meio ao código, por exemplo comparando os dos códigos a baixo 
 for (int j = 0; j<34; j++) {
 		s += (t[j]*4)/5;
 
@@ -56,20 +73,22 @@ int diasTrabalhados = estimativaDeTarefa[j] * DiasReaisPorDiaIdeal;
 
 	}
 
-É um código que faz a mesma coisa não necessariamente é mais rápido ou mais fácil de ser feito, porem o entendimento do código por quem precisar lê-lo será muito mais fácil. 
+São códigos que fazem a mesma coisa, porém o segundo é muito mais legível. Não necessariamente é mais rápido ou mais fácil de ser feito, porem o entendimento do código por quem precisar lê-lo será muito mais fácil. 
 
-Evite codificações no seu código, pois isso só trará problemas para outras pessoas que precisarem ler seu código.
 
-Foi-se o tempo em que os programadores tinham que abreviar nome de variáveis por limitações de hardware, hoje temos o privilegio e a obrigação de criar bons nomes sem ter que economizar palavras.
+Evite codificações no seu código, o uso de nomes que só você sabe o que significa é antiprofissional, pois isso só trará problemas para outras pessoas que precisarem ler seu código.
 
-	É comum de alguns programadores usar letras como nomes de variáveis, porque eles sabem o que essas letras significam, porem o ideal é você escrever um código que qualquer programador posa ler e não um código para mostrar que você tem boa memoria 
+Foi-se o tempo em que os programadores tinham que abreviar nomes de variáveis por limitações de hardware, então hoje temos o privilegio e a obrigação de criar bons nomes sem ter que economizar palavras.
+ 
 
 	Classes devem ter nomes com substantivos, como Cliente, Conta, AnaliseEndereco, deve-se evitar nomes como Gerente, Processador ou Info, e também deve-se evitar verbos.
 
 private int Conta;
 private String Cliente;
+private String AnaliseEndereco;
 
-	Os nomes de métodos devem ter verbos como postaPagemento, excluirPagina, e seus métodos de acesso devem ter como prefixo get, set ou is.
+
+	Os nomes de métodos devem ter verbos como postarPagemento, excluirPagina, e seus métodos de acesso devem ter como prefixo get, set ou is.
 
 public String getPostaPagamento() {
 		return PostaPagemento;
@@ -81,89 +100,20 @@ public void setPostaPagemento(String agencia) {
 if (contracheque.isPostado())...
 
 
-Porem se os construtores estiverem sobrecarregados, use métodos factory estáticos com nomes que descrevam os parâmetros, por exemplo:
-	
-Conplex funcrumPoint = Complex.FromRealNumber(23.0);
-
 
 	
 	Não use gírias ou piadas como nomes de variáveis, seja profissional e crie nomes com clareza, um nome que queira dizer exatamente o que faz. 
 
+
 Selecione uma palavra por conceito 
 
-	Escolha uma palavra por cada conceito abstrato e fique com ela, por exemplo se tiver os métodos pagar, recuperar e obter como métodos equivalentes de classes diferentes, como é que você vai saber qual método pertence a cada classe? Mesmo com o autocomplit te ajudando nisso podem haver confusão 
-
+	
 Deve-se evitar palavra iguais para dois propósitos, por exemplo, se temos muitas classes com add que criara um novo por meio da adição e concatenação de dois valores existentes, agora digamos que estamos criando uma nova classe que contenha um método que coloque seu único parâmetro em uma coleção, por conta da semântica ser diferente é mais adequado não usarmos add novamente e sim usar inserir ou adicionar.
 
-O uso de nomes significativos é importante, usar nomes que façam parte do contexto para o leitor, ou até mesmo usar prefixos nos nomes, como lastName, street, ou com prefixo addLastName e addStreet
+
+Use nomes que deem um contexto significativos a uma função, usar nomes que façam parte do contexto para o leitor, ou até mesmo usar prefixos nos nomes, como lastName, street, ou com prefixo addLastName e addStreet
 
 
-Aqui um exemplo de variáveis sem contexto 
-
-private void printEstatisticasEncontradas(char candidato, int count){
-		String numero;
-		String verbo;
-		String modificadorDePlural;
-		if (count == 0) {
-			numero = "no";
-			verbo = "Existem";
-			modificadorDePlural = "s";
-		} else if (count == 1){
-			numero = "1";
-			verbo = "Existe";
-			modificadorDePlural = "";
-		} else {
-			numero = Integer.toString(count);
-			verbo = "Existem";
-			modificadorDePlural = "s";
-		}
-		String mensagen = String.format("O %s %s %s%s", verbo, numero, candidato, modificadorDePlural);
-		print(mensagen);
-	}
-
-
-Aqui um exemplo de variáveis com contexto
-
-public class printEstatisticasEncontradas {
-		private String numero; 
-		private String verbo;
-		private String modificadorDePlural;
-		
-	
-	public String executar(char candidato, int count) {
-		criarPartesDaMensagemDependenteDoPlural(count);
-		return String.format("O %s %s %s%s" , verbo, numero, candidato, modificadorDePlural);
-	}
-	
-	private void criarPartesDaMensagemDependenteDoPlural(int count) {  
-			if (count == 0) {
-				naoTemLetras();
-			} else if (count == 1) {
-				temUmaCarta();
-			} else {
-				existemMuitasletras(count) ;
-			}
-			  
-		}
-					
-	private void existemMuitasletras(int count) {
-		numero = Integer.toString (count);
-		verbo = "Existem";
-		modificadorDePlural = "s";
-	}
-	
-	 
-	private void temUmaCarta() {
-		numero = "1";
-		verbo = "Existe"; 
-		modificadorDePlural = "";
-	}
-	
-	private void naoTemLetras() { 
-		numero = "no";
-		verbo = "Existem";
-		modificadorDePlural = "s";
-		}
 
 FUNÇÕES
 
@@ -253,14 +203,4 @@ func CarSQL(campo string, tabela string, campoFiltro string,filtro int) {
 
 Função com o nome Errado  CarregarCodigoVeiculo seria o mais correto
 func CarCodVeic(Transportadora int) int{ 
-var (
-     StringSQL string
-)   
-    StringSQL = "SELECT CODIGO_VEI FROM TB_VEICULO "
-    StringSQL += " WHERE TRANSP_VEI= " + codigo 
-
-result := SQLICampo(StringSQL)
-    
-return result 
-}
 
